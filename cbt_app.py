@@ -230,7 +230,7 @@ if "start_time" not in st.session_state:
 if "end_time" not in st.session_state:
     st.session_state.end_time = None
 if "img_expanded" not in st.session_state:
-    st.session_state.img_expanded = False
+    st.session_state.img_expanded = True
 if "wrong_history" not in st.session_state:
     st.session_state.wrong_history = set()
 
@@ -249,7 +249,7 @@ with st.expander("⚙️ 시험 선택 및 설정 (초기화)"):
         )
     with col_set2:
         st.markdown("<br>", unsafe_allow_html=True)
-        st.toggle("🔍 그림 크게 보기", key="img_expanded")
+        st.session_state.img_expanded = st.toggle("🔍 그림 크게 보기", value=st.session_state.img_expanded)
 
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
